@@ -45,6 +45,12 @@ with open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8") as h:
     json.dump({"version": 1, "puzzles": items}, h, ensure_ascii=False, indent=1)
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as h:
     h.write('<!DOCTYPE html><meta charset="utf-8"><title>Puzzle content</title><p>Pictures for the puzzle game: %d</p>' % len(items))
+pol = os.path.join(HERE, "privacy.html")
+if os.path.exists(pol):
+    if "CONTACT_EMAIL" in open(pol, encoding="utf-8").read():
+        print("privacy.html НЕ опубликован: не вписаны имя и email")
+    else:
+        shutil.copy(pol, OUT)
 print("Готово:", len(items), "картинок")
 if bad:
     sys.exit("Есть битые файлы: " + ", ".join(bad))
